@@ -1,0 +1,671 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Accueil - Bibliothèque Moderne{% endblock %}
+
+{% block stylesheets %}
+<!-- Bootstrap CSS -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+<!-- Swiper CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    html { 
+        scroll-behavior: smooth; 
+    }
+    
+    body {
+        font-family: 'Inter', sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background-attachment: fixed;
+        min-height: 100vh;
+    }
+
+    /* Navbar Moderne */
+    .navbar {
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        position: sticky;
+        top: 0;
+        z-index: 1000;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        padding: 1rem 0;
+    }
+    
+    .navbar-brand { 
+        color: #667eea !important; 
+        font-weight: 800;
+        font-size: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+    
+    .nav-link { 
+        color: #2d3748 !important; 
+        font-weight: 500;
+        padding: 0.5rem 1rem !important;
+        transition: all 0.3s ease;
+        border-radius: 8px;
+    }
+    
+    .nav-link:hover { 
+        color: #667eea !important;
+        background: rgba(102, 126, 234, 0.1);
+    }
+
+    /* Barre de recherche moderne */
+    .search-container {
+        position: relative;
+        max-width: 500px;
+        margin: 0 auto;
+    }
+    
+    .search-box {
+        width: 100%;
+        padding: 1rem 3rem 1rem 3rem;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50px;
+        background: rgba(255, 255, 255, 0.95);
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+    
+    .search-box:focus {
+        outline: none;
+        border-color: #667eea;
+        box-shadow: 0 8px 30px rgba(102, 126, 234, 0.3);
+    }
+    
+    .search-icon {
+        position: absolute;
+        left: 1.2rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: #667eea;
+        font-size: 1.2rem;
+    }
+
+    /* Badge Panier */
+    .cart-badge {
+        position: relative;
+    }
+    
+    .cart-count {
+        position: absolute;
+        top: -8px;
+        right: -8px;
+        background: #ef4444;
+        color: white;
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.75rem;
+        font-weight: 700;
+        box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+    }
+
+    /* Hero Section Moderne */
+    .hero {
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+        color: white;
+        text-align: center;
+        padding: 100px 20px;
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .hero::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="%23ffffff" fill-opacity="0.1" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') bottom center no-repeat;
+        background-size: cover;
+    }
+    
+    .hero h1 { 
+        font-size: 3.5rem; 
+        font-weight: 800;
+        text-shadow: 2px 4px 20px rgba(0, 0, 0, 0.2);
+        margin-bottom: 1rem;
+    }
+    
+    .hero p { 
+        font-size: 1.3rem; 
+        margin-top: 1rem; 
+        color: rgba(255, 255, 255, 0.95);
+        font-weight: 300;
+    }
+    
+    .btn-hero {
+        margin-top: 2rem;
+        background: white;
+        color: #667eea;
+        font-weight: 600;
+        border-radius: 50px;
+        padding: 1rem 3rem;
+        border: none;
+        font-size: 1.1rem;
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+    }
+    
+    .btn-hero:hover { 
+        transform: translateY(-3px);
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.3);
+        background: #f7fafc;
+    }
+
+    /* Section Container */
+    .content-wrapper {
+        background: white;
+        border-radius: 30px 30px 0 0;
+        margin-top: -30px;
+        position: relative;
+        padding: 60px 0;
+        box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    /* Section Titles */
+    .section-title {
+        text-align: center;
+        margin: 0 0 50px;
+        font-size: 2.5rem;
+        font-weight: 800;
+        color: #1a202c;
+        position: relative;
+    }
+    
+    .section-title::after {
+        content: "";
+        width: 100px;
+        height: 5px;
+        background: linear-gradient(90deg, #667eea, #764ba2);
+        display: block;
+        margin: 20px auto 0;
+        border-radius: 10px;
+    }
+
+    /* Swiper Moderne */
+    .swiper {
+        padding: 20px 60px 40px;
+    }
+
+    .swiper-button-next, .swiper-button-prev {
+        background: white;
+        width: 50px;
+        height: 50px;
+        border-radius: 50%;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        transition: all 0.3s ease;
+    }
+    
+    .swiper-button-next:after, .swiper-button-prev:after {
+        font-size: 1.2rem;
+        color: #667eea;
+        font-weight: 900;
+    }
+    
+    .swiper-button-next:hover, .swiper-button-prev:hover {
+        transform: scale(1.1);
+        box-shadow: 0 6px 30px rgba(102, 126, 234, 0.3);
+    }
+
+    /* Cartes Catégories & Éditeurs */
+    .category-card, .editor-card {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        border-radius: 20px;
+        padding: 2rem;
+        text-align: center;
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        color: white;
+        height: 150px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        position: relative;
+        overflow: hidden;
+    }
+    
+    .category-card::before, .editor-card::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        right: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+        transition: all 0.6s ease;
+    }
+    
+    .category-card:hover::before, .editor-card:hover::before {
+        top: -80%;
+        right: -80%;
+    }
+    
+    .category-card:hover, .editor-card:hover {
+        transform: translateY(-10px) scale(1.05);
+        box-shadow: 0 20px 50px rgba(102, 126, 234, 0.5);
+    }
+    
+    .category-card h5, .editor-card h5 {
+        font-weight: 700;
+        font-size: 1.3rem;
+        margin: 0;
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Cartes Livres Modernes */
+    .book-card {
+        border-radius: 20px;
+        overflow: hidden;
+        transition: all 0.4s ease;
+        background: white;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .book-card:hover {
+        transform: translateY(-15px);
+        box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
+    }
+    
+    .book-image-wrapper {
+        position: relative;
+        overflow: hidden;
+        height: 300px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    }
+    
+    .book-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+    }
+    
+    .book-card:hover img {
+        transform: scale(1.1);
+    }
+    
+    .book-badge {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(239, 68, 68, 0.95);
+        color: white;
+        padding: 0.4rem 1rem;
+        border-radius: 20px;
+        font-size: 0.85rem;
+        font-weight: 700;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+    
+    .book-body {
+        padding: 1.5rem;
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .book-title {
+        font-size: 1.2rem;
+        font-weight: 700;
+        color: #1a202c;
+        margin-bottom: 0.5rem;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    
+    .book-author {
+        color: #718096;
+        font-size: 0.9rem;
+        margin-bottom: 1rem;
+    }
+    
+    .book-price {
+        font-size: 1.8rem;
+        font-weight: 800;
+        color: #667eea;
+        margin-bottom: 1rem;
+    }
+    
+    .book-actions {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: auto;
+    }
+    
+    .btn-details, .btn-cart {
+        flex: 1;
+        padding: 0.8rem;
+        border-radius: 12px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        border: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+    }
+    
+    .btn-details {
+        background: #f7fafc;
+        color: #667eea;
+        border: 2px solid #667eea;
+    }
+    
+    .btn-details:hover {
+        background: #667eea;
+        color: white;
+        transform: translateY(-2px);
+    }
+    
+    .btn-cart {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+    }
+    
+    .btn-cart:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 25px rgba(102, 126, 234, 0.5);
+    }
+
+    /* Footer Moderne */
+    footer {
+        background: linear-gradient(135deg, #1a202c 0%, #2d3748 100%);
+        color: white;
+        padding: 3rem 0;
+        margin-top: 0;
+    }
+    
+    .footer-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 2rem;
+    }
+    
+    .footer-social a {
+        color: white;
+        font-size: 1.5rem;
+        margin: 0 0.8rem;
+        transition: all 0.3s ease;
+    }
+    
+    .footer-social a:hover {
+        color: #667eea;
+        transform: translateY(-3px);
+    }
+
+    /* Animation Panier */
+    @keyframes cartBounce {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+    }
+    
+    .cart-animate {
+        animation: cartBounce 0.5s ease;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+        .hero h1 { font-size: 2rem; }
+        .section-title { font-size: 1.8rem; }
+        .swiper { padding: 20px 40px; }
+        .book-image-wrapper { height: 250px; }
+    }
+</style>
+{% endblock %}
+
+{% block body %}
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg">
+    <div class="container">
+        <a class="navbar-brand" href="#">
+            <i class="fas fa-book-open"></i>
+            Bibliothèque
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-center">
+                <li class="nav-item"><a class="nav-link" href="#accueil"><i class="fas fa-home me-1"></i> Accueil</a></li>
+                <li class="nav-item"><a class="nav-link" href="#categories"><i class="fas fa-tags me-1"></i> Catégories</a></li>
+                <li class="nav-item"><a class="nav-link" href="#editeurs"><i class="fas fa-building me-1"></i> Éditeurs</a></li>
+                <li class="nav-item"><a class="nav-link" href="#livres"><i class="fas fa-book me-1"></i> Livres</a></li>
+                
+                {% if app.user %}
+                    <li class="nav-item">
+                        <span class="nav-link"><i class="fas fa-user-circle me-1"></i> {{ app.user.email }}</span>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_logout') }}"><i class="fas fa-sign-out-alt me-1"></i> Déconnexion</a>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_register') }}"><i class="fas fa-user-plus me-1"></i> S'inscrire</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_login') }}"><i class="fas fa-sign-in-alt me-1"></i> Connexion</a>
+                    </li>
+                {% endif %}
+                
+                <li class="nav-item ms-3">
+    <a class="nav-link cart-badge" href="{{ path('app_panier') }}" id="cartIcon">
+        <i class="fas fa-shopping-cart" style="font-size: 1.5rem; color: #667eea;"></i>
+        <span class="cart-count" id="cartCount">{{ cartCount }}</span>
+    </a>
+</li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="accueil">
+    <div class="container">
+        <h1><i class="fas fa-book-reader me-3"></i>Bienvenue dans Ma Bibliothèque</h1>
+        <p>Explorez une collection exceptionnelle de livres, catégories et éditeurs</p>
+        
+        <!-- Barre de recherche -->
+        <div class="search-container mt-5">
+            <i class="fas fa-search search-icon"></i>
+            <input type="text" class="search-box" id="searchInput" placeholder="Rechercher un livre, auteur ou catégorie...">
+        </div>
+        
+        <a href="#categories" class="btn btn-hero">
+            <i class="fas fa-compass me-2"></i>Découvrir
+        </a>
+    </div>
+</section>
+
+<!-- Content Wrapper -->
+<div class="content-wrapper">
+    <!-- Catégories -->
+    <section id="categories" class="container my-5">
+        <h2 class="section-title"><i class="fas fa-th-large me-3"></i>Catégories</h2>
+        <div class="swiper categorie-swiper">
+            <div class="swiper-wrapper">
+                {% for categorie in categories %}
+                    <div class="swiper-slide">
+                        <div class="category-card">
+                            <h5><i class="fas fa-tag me-2"></i>{{ categorie.nom }}</h5>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="text-center text-muted">Aucune catégorie disponible.</p>
+                {% endfor %}
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Éditeurs -->
+    <section id="editeurs" class="container my-5">
+        <h2 class="section-title"><i class="fas fa-landmark me-3"></i>Éditeurs</h2>
+        <div class="swiper editeur-swiper">
+            <div class="swiper-wrapper">
+                {% for editeur in editeurs %}
+                    <div class="swiper-slide">
+                        <div class="editor-card">
+                            <h5><i class="fas fa-building me-2"></i>{{ editeur.nom }}</h5>
+                        </div>
+                    </div>
+                {% else %}
+                    <p class="text-center text-muted">Aucun éditeur trouvé.</p>
+                {% endfor %}
+            </div>
+            <div class="swiper-button-next"></div>
+            <div class="swiper-button-prev"></div>
+        </div>
+    </section>
+
+    <!-- Derniers Livres -->
+    <section id="livres" class="container my-5">
+        <h2 class="section-title"><i class="fas fa-book-open me-3"></i>Nos Livres</h2>
+        <div class="row g-4" id="booksContainer">
+            {% for livre in livres %}
+                <div class="col-md-6 col-lg-4 col-xl-3 book-item" data-title="{{ livre.titre|lower }}" data-author="{% for auteur in livre.auteurs %}{{ auteur.nom|lower }} {% endfor %}">
+                    <div class="book-card">
+                        <div class="book-image-wrapper">
+                            {% if livre.imageName %}
+                                <img src="{{ asset('img/' ~ livre.imageName) }}" alt="{{ livre.titre }}">
+                            {% else %}
+                                <img src="{{ asset('img/default-book.jpg') }}" alt="Image par défaut">
+                            {% endif %}
+                            <div class="book-badge">NOUVEAU</div>
+                        </div>
+                        <div class="book-body">
+                            <h5 class="book-title">{{ livre.titre }}</h5>
+                            <p class="book-author">
+                                <i class="fas fa-user me-1"></i>
+                                {% for auteur in livre.auteurs %}
+                                     {{ auteur.prenom }} {{ auteur.nom }}{% if not loop.last %}, {% endif %}
+                                {% else %}
+                                    Auteur inconnu
+                                {% endfor %}
+                            </p>
+                            <div class="book-price">{{ livre.prixUnitaire|number_format(2, '.', ' ') }} €</div>
+                            <div class="book-actions">
+                                <button class="btn btn-details">
+                                    <i class="fas fa-info-circle"></i> Détails
+                                </button>
+                                <a href="{{ path('app_panier_add', {id: livre.id}) }}" class="btn btn-cart">
+                                    <i class="fas fa-cart-plus"></i> Panier
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            {% else %}
+                <p class="text-center text-muted">Aucun livre trouvé.</p>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+
+<!-- Footer -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div>
+                <h5><i class="fas fa-book-open me-2"></i>Ma Bibliothèque</h5>
+                <p class="mb-0">&copy; 2025 Tous droits réservés</p>
+            </div>
+            <div class="footer-social">
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-linkedin"></i></a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Scripts -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+
+<script>
+  // Swiper Configuration
+  const categorieSwiper = new Swiper('.categorie-swiper', {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    loop: true,
+    navigation: {
+      nextEl: '.categorie-swiper .swiper-button-next',
+      prevEl: '.categorie-swiper .swiper-button-prev',
+    },
+    breakpoints: {
+      640: { slidesPerView: 2 },
+      768: { slidesPerView: 3 },
+      1024: { slidesPerView: 4 },
+    }
+  });
+
+  const editeurSwiper = new Swiper('.editeur-swiper', {
+    slidesPerView: 1,
+    spaceBetween: 20,
+    loop: true,
+    navigation: {
+      nextEl: '.editeur-swiper .swiper-button-next',
+      prevEl: '.editeur-swiper .swiper-button-prev',
+    },
+    breakpoints: {
+      640: { slidesPerView: 2 },
+      768: { slidesPerView: 3 },
+      1024: { slidesPerView: 4 },
+    }
+  });
+
+ 
+
+  // Recherche en temps réel
+  const searchInput = document.getElementById('searchInput');
+  const bookItems = document.querySelectorAll('.book-item');
+
+  searchInput.addEventListener('input', (e) => {
+    const searchTerm = e.target.value.toLowerCase();
+    
+    bookItems.forEach(item => {
+      const title = item.dataset.title;
+      const author = item.dataset.author;
+      
+      if (title.includes(searchTerm) || author.includes(searchTerm)) {
+        item.style.display = 'block';
+      } else {
+        item.style.display = 'none';
+      }
+    });
+  });
+
+ 
+</script>
+{% endblock %}
